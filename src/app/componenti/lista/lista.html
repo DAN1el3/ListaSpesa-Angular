@@ -1,0 +1,23 @@
+<form #input = "ngForm" (ngSubmit)="onSubmit(input)">
+<mat-form-field class="example-full-width">
+    <mat-label>Alimenti</mat-label>
+    <input matInput placeholder="Ex. Pizza" name = "alimento" required ngModel>
+  </mat-form-field>
+<button mat-raised-button matButton="outlined" type="submit" [disabled]="!input.valid">Invia</button>
+</form>
+
+<mat-checkbox class="example-margin" (change)="selezionaTutti($event)">Seleziona Tutto</mat-checkbox>
+ 
+@for (oggetto of listaAlimenti; track $index) {
+  <li>
+  @if (oggetto.spuntato && mod) {
+    <input matInput placeholder="Ex. Pizza" name = "alimento" [(ngModel)]="oggetto.alimento" required ngModel>
+  }@else {
+    <mat-checkbox class="example-margin" [(ngModel)] = "oggetto.spuntato">{{oggetto.alimento}}</mat-checkbox>
+  }
+  </li>
+
+}
+<mat-icon (click)="attivaModifica()" style="margin-left: 30px;" >edit</mat-icon>
+<mat-icon (click)="salvaModifica()" class="save-icon" >check</mat-icon>
+<mat-icon (click)="deleteStringa()" class="delete-icon">cancel</mat-icon>
